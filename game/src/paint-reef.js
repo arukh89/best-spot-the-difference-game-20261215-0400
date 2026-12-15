@@ -1,7 +1,7 @@
 import { getSceneDiffs } from './scenes.js';
 import {
   makeRng, fillSkyGradient, paintBrushField, paintPoly, softGlow, softCloudBand,
-  paintFoliageCluster, paintSparkles, paintPainterlyFinish,
+  paintFoliageCluster, paintSparkles, paintPainterlyFinish, paintOrb,
 } from './paint-kit.js';
 
 function drawFish(ctx, x, y, len, bodyColor, stripeColor, flip = 1, spotted = false) {
@@ -305,5 +305,24 @@ export function draw(ctx, w, h, side) {
   drawShell(ctx, w * 0.84, h * 0.91, 7.5, '#d99891');
 
   paintSparkles(ctx, rng, 0, h * 0.05, w, h * 0.82, 68, ['#9ff7ff', '#72ffd8', '#f5a9e6'], 0.7, 2.1, 0.48);
+
+  // v3 density: extra fish schools, anemone orbs, shells, coral bits.
+  drawFish(ctx, w * 0.34, h * 0.17, 6, '#ffd166', '#fff3c4', 1);
+  drawFish(ctx, w * 0.37, h * 0.20, 5.2, '#ffb44b', '#fff3c4', 1);
+  drawFish(ctx, w * 0.62, h * 0.22, 5.6, '#7ee0d2', '#d4fffb', -1);
+  drawFish(ctx, w * 0.18, h * 0.55, 5.6, '#f29bc1', '#ffe8f3', 1);
+  drawFish(ctx, w * 0.84, h * 0.46, 5.4, '#9de3ee', '#d8f9ff', -1);
+  drawFish(ctx, w * 0.48, h * 0.62, 5, '#ffa866', '#fff0b8', 1);
+  paintOrb(ctx, w * 0.10, h * 0.80, 5, '#f06ba8');
+  paintOrb(ctx, w * 0.52, h * 0.93, 4.6, '#3ee6c4');
+  paintOrb(ctx, w * 0.93, h * 0.79, 4.8, '#ffd166');
+  paintOrb(ctx, w * 0.08, h * 0.33, 3.8, '#9ff7ff');
+  paintOrb(ctx, w * 0.95, h * 0.30, 3.8, '#f5a9e6');
+  drawShell(ctx, w * 0.14, h * 0.93, 7, '#f0d2b6');
+  drawShell(ctx, w * 0.42, h * 0.89, 6.5, '#e8b999');
+  drawShell(ctx, w * 0.66, h * 0.95, 7, '#d99891');
+  drawBranchCoral(ctx, w * 0.24, h * 0.80, 0.75, '#e06c8e');
+  drawBranchCoral(ctx, w * 0.88, h * 0.90, 0.8, '#9958c9');
+
   paintPainterlyFinish(ctx, rng, w, h);
 }

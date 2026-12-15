@@ -2,7 +2,7 @@ import { getSceneDiffs } from './scenes.js';
 import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow, paintStoneBlocks,
   paintHangingLantern, paintLanternGarland, paintLitWindows, paintReflectColumn,
-  paintSparkles, paintPainterlyFinish,
+  paintSparkles, paintPainterlyFinish, paintJar, paintOrb, paintBookStack, paintCrate,
 } from './paint-kit.js';
 
 function drawFruitCrate(ctx, rng, x, y, w, h, fruitCols) {
@@ -228,5 +228,21 @@ export function draw(ctx, w, h, side) {
   }
 
   paintSparkles(ctx, rng, 0, h * 0.16, w, h * 0.78, 42, ['#ffb85c', '#ffd98a', '#ff7c4d'], 0.8, 2.0, 0.48);
+
+  // v3 density: spice jars, hanging orbs, fabric bolts, alley crates.
+  paintJar(ctx, w * 0.08, h * 0.56, 1.05, '#c8433b', '#f2d492');
+  paintJar(ctx, w * 0.135, h * 0.58, 0.9, '#2b8a89', '#e8b34b');
+  paintJar(ctx, w * 0.90, h * 0.58, 1, '#e89a3c', '#8b2f3f');
+  paintJar(ctx, w * 0.955, h * 0.66, 0.85, '#3d697a', '#ffd166');
+  paintJar(ctx, w * 0.44, h * 0.90, 0.95, '#7b9e4b', '#f2d492');
+  paintOrb(ctx, w * 0.38, h * 0.30, 5, '#ffb44b');
+  paintOrb(ctx, w * 0.60, h * 0.33, 4.6, '#ff7c4d');
+  paintOrb(ctx, w * 0.58, h * 0.60, 4.4, '#ffd98a');
+  paintOrb(ctx, w * 0.20, h * 0.66, 4.2, '#7ee0d2');
+  paintBookStack(ctx, w * 0.46, h * 0.71, ['#8b2f3f', '#2b8a89', '#e89a3c']);
+  paintBookStack(ctx, w * 0.70, h * 0.90, ['#334d7a', '#c8433b']);
+  paintCrate(ctx, w * 0.34, h * 0.94, 28, 21);
+  paintCrate(ctx, w * 0.62, h * 0.96, 26, 19);
+
   paintPainterlyFinish(ctx, rng, w, h);
 }

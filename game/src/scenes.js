@@ -14,13 +14,13 @@ export const SCENES = [
     timeLimit: 150,
     accent: '#f0b857',
     diffs: [
-      { x: 0.14, y: 0.28, r: 26, type: 'light', label: 'Lighthouse beacon' },
-      { x: 0.56, y: 0.52, r: 28, type: 'color', label: 'Sailboat banner color' },
+      { x: 0.14, y: 0.28, r: 26, type: 'light', label: 'Beacon' },
+      { x: 0.56, y: 0.52, r: 28, type: 'color', label: 'Sail banner' },
       { x: 0.34, y: 0.44, r: 26, type: 'count', label: 'Quay lantern count' },
       { x: 0.68, y: 0.19, r: 25, type: 'extra', label: 'Extra dusk gull' },
       { x: 0.22, y: 0.78, r: 26, type: 'missing', label: 'Floating mooring barrel' },
-      { x: 0.84, y: 0.45, r: 26, type: 'pattern', label: 'Cottage window lattice' },
-      { x: 0.77, y: 0.81, r: 28, type: 'moved', label: 'Shifted deck lantern' },
+      { x: 0.84, y: 0.45, r: 26, type: 'pattern', label: 'Window lattice' },
+      { x: 0.77, y: 0.81, r: 28, type: 'moved', label: 'Deck lantern' },
     ],
   },
   {

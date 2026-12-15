@@ -6,7 +6,7 @@
 
 ## Twinlight Atelier
 
-**Twinlight Atelier** is an offline, zero-dependency HTML5 Canvas spot-the-difference game featuring 6 procedurally painted twilight scenes and 57 handcrafted differences. Inspect twin side-by-side panels with a synchronized **1.8x Twin Lens** loupe, follow the **Hint** lantern when stuck, and unlock all six paintings in the **Scene Atlas** with procedural Web Audio feedback.
+**Twinlight Atelier** is an offline, zero-dependency HTML5 Canvas spot-the-difference game featuring 6 procedurally painted twilight scenes and 57 handcrafted differences. Inspect twin side-by-side panels with a synchronized **1.8x Twin Lens** loupe, follow the **Hint** lantern when stuck, and unlock all six paintings in the **Scene Atlas** with procedural Web Audio feedback. Every scene is densely dressed with small identical objects on both panels — spice jars, potion bottles, book stacks, gifts, shells, lantern orbs — so each difference hides among clutter, and a **found-so-far ledger** in the HUD retells every discovery as you play.
 
 ## How to Play
 

@@ -390,6 +390,88 @@ export function paintReedCluster(ctx, rng, x, y, count, height, color = '#12282d
   ctx.restore();
 }
 
+// Small identical clutter objects (v3 density pass). Deterministic, no rng,
+// drawn the same on both panels so dark corners read as hiding places where
+// a difference could sit, never as accidental differences themselves.
+export function paintJar(ctx, x, y, s, body, lid) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = body;
+  ctx.beginPath(); ctx.ellipse(0, 0, 7, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(-4, -13, 8, 5);
+  ctx.fillStyle = lid; ctx.fillRect(-5, -15, 10, 3.5);
+  ctx.fillStyle = 'rgba(255,246,220,0.5)'; ctx.fillRect(-4, -6, 2.4, 9);
+  ctx.restore();
+}
+
+export function paintBookStack(ctx, x, y, cols) {
+  cols.forEach((col, i) => {
+    const bw = 26 - i * 3, by = y - i * 6;
+    ctx.fillStyle = col; ctx.fillRect(x - bw / 2, by - 5, bw, 5.5);
+    ctx.fillStyle = 'rgba(255,240,210,0.55)'; ctx.fillRect(x - bw / 2 + 2, by - 4, bw - 5, 1.4);
+  });
+}
+
+export function paintOrb(ctx, x, y, r, col) {
+  softGlow(ctx, x, y, r * 2.6, col, 0.4);
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,252,240,0.85)';
+  ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.32, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(20,16,30,0.55)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x, y - r - 7); ctx.stroke();
+}
+
+export function paintMiniPot(ctx, x, y, s, pot, bloom) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = pot;
+  ctx.beginPath();
+  ctx.moveTo(-8, 0); ctx.lineTo(8, 0); ctx.lineTo(5.5, 11); ctx.lineTo(-5.5, 11);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2e7a5a';
+  for (const [dx, dy] of [[-6, -5], [0, -8], [6, -5], [-3, -3], [3, -3]]) {
+    ctx.beginPath(); ctx.ellipse(dx, dy, 4.6, 2.6, dx * 0.09, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = bloom;
+  for (const [dx, dy] of [[-5, -8], [4, -10], [0, -5]]) {
+    ctx.beginPath(); ctx.arc(dx, dy, 2.7, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+export function paintGift(ctx, x, y, s, box, ribbon) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = box; ctx.fillRect(-10, -4, 20, 14);
+  ctx.fillRect(-11, -8, 22, 5);
+  ctx.fillStyle = ribbon; ctx.fillRect(-2, -8, 4, 18);
+  ctx.strokeStyle = ribbon; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(-4, -11, 3.4, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(4, -11, 3.4, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+export function paintLogPile(ctx, x, y) {
+  for (const [dx, dy] of [[-13, 0], [0, 0], [13, 0], [-6, -9], [7, -9]]) {
+    ctx.fillStyle = '#5a4034';
+    ctx.beginPath(); ctx.arc(x + dx, y + dy, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#c8a878';
+    ctx.beginPath(); ctx.arc(x + dx, y + dy, 4.6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#8a6a4a'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x + dx, y + dy, 2.2, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(240,248,255,0.9)';
+  ctx.beginPath(); ctx.ellipse(x, y - 15, 17, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+}
+
+export function paintWreath(ctx, x, y, r) {
+  ctx.strokeStyle = '#2e6b4a'; ctx.lineWidth = r * 0.52;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    ctx.fillStyle = i % 2 === 0 ? '#e0483e' : '#f2c65e';
+    ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2.1, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
 export function paintPainterlyFinish(ctx, rng, w, h) {
   ctx.save();
   for (let i = 0; i < 850; i++) {

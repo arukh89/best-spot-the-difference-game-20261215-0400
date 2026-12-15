@@ -2,6 +2,7 @@ import { getSceneDiffs } from './scenes.js';
 import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow, softCloudBand,
   paintCrate, paintLitWindows, paintLanternGarland, paintSparkles, paintPainterlyFinish,
+  paintJar, paintOrb, paintBookStack,
 } from './paint-kit.js';
 
 function drawConstellation(ctx, pts) {
@@ -276,5 +277,18 @@ export function draw(ctx, w, h, side) {
     ctx.beginPath(); ctx.arc(w * fx + 8, h * fy - 14, 4.5, 0, Math.PI * 2); ctx.fill();
   }
   paintSparkles(ctx, rng, w * 0.06, h * 0.82, w * 0.88, h * 0.16, 36, ['#ffe39e', '#a8d4ff'], 0.8, 1.8, 0.45);
+
+  // v3 density: star atlases, potion jars, candle orbs on the terrace.
+  paintBookStack(ctx, w * 0.48, h * 0.90, ['#334d7a', '#8b2f3f', '#c89a5a', '#3d697a']);
+  paintBookStack(ctx, w * 0.06, h * 0.72, ['#6b4a8a', '#334d7a', '#a8543c']);
+  paintBookStack(ctx, w * 0.93, h * 0.96, ['#3d697a', '#c89a5a']);
+  paintJar(ctx, w * 0.62, h * 0.62, 1, '#4a6b9c', '#e8b34b');
+  paintJar(ctx, w * 0.30, h * 0.64, 0.9, '#7a4a8a', '#ffd166');
+  paintJar(ctx, w * 0.90, h * 0.70, 0.85, '#3d8a7a', '#f2d492');
+  paintOrb(ctx, w * 0.40, h * 0.13, 4.4, '#ffe39e');
+  paintOrb(ctx, w * 0.95, h * 0.30, 4.2, '#a8d4ff');
+  paintOrb(ctx, w * 0.24, h * 0.71, 4, '#ffb44b');
+  paintOrb(ctx, w * 0.58, h * 0.80, 4, '#f2a8c8');
+
   paintPainterlyFinish(ctx, rng, w, h);
 }

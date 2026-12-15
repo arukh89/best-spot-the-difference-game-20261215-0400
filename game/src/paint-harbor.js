@@ -3,7 +3,7 @@ import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow, softCloudBand,
   paintMountainRidge, paintWater, paintReflectColumn, paintFoliageCluster, paintStoneBlocks,
   paintCrate, paintHangingLantern, paintLanternGarland, paintLitWindows, paintReedCluster,
-  paintSparkles, paintPainterlyFinish,
+  paintSparkles, paintPainterlyFinish, paintJar, paintOrb, paintMiniPot,
 } from './paint-kit.js';
 
 function drawSailboat(ctx, x, y, scale, sailCol, trimCol, isHero = false) {
@@ -358,6 +358,22 @@ export function draw(ctx, w, h, side) {
   paintCrate(ctx, w * 0.68, h * 0.90, 26, 20);
   paintCrate(ctx, w * 0.93, h * 0.92, 24, 18);
   drawCoiledRope(ctx, w * 0.80, h * 0.95, 12, 6, '#a8b8c8');
+
+  // v3 density: gulls, quay flower boxes, dock jars, extra buoys (identical
+  // both panels, clear of every diff centre).
+  drawGull(ctx, w * 0.26, h * 0.14, 1); drawGull(ctx, w * 0.88, h * 0.12, 0.85);
+  drawGull(ctx, w * 0.48, h * 0.09, 0.7);
+  paintMiniPot(ctx, w * 0.72, h * 0.57, 0.95, '#a8543c', '#f28bb4');
+  paintMiniPot(ctx, w * 0.95, h * 0.55, 0.85, '#3d697a', '#ffd166');
+  paintMiniPot(ctx, w * 0.46, h * 0.59, 0.8, '#6b4a8a', '#f2a65a');
+  paintJar(ctx, w * 0.58, h * 0.90, 1, '#3d7a8a', '#e8b34b');
+  paintJar(ctx, w * 0.635, h * 0.93, 0.8, '#b8543c', '#f2d492');
+  paintJar(ctx, w * 0.15, h * 0.95, 0.9, '#4a6b9c', '#e8b34b');
+  paintOrb(ctx, w * 0.08, h * 0.60, 5.5, '#ffb44b');
+  paintOrb(ctx, w * 0.62, h * 0.64, 5, '#7ee0d2');
+  paintOrb(ctx, w * 0.36, h * 0.82, 4.6, '#ff8e6b');
+  paintOrb(ctx, w * 0.30, h * 0.55, 4.2, '#ffd166');
+  paintOrb(ctx, w * 0.68, h * 0.59, 4.2, '#f28bb4');
 
   paintPainterlyFinish(ctx, rng, w, h);
 }

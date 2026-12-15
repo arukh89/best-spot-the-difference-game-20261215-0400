@@ -2,6 +2,7 @@ import { getSceneDiffs } from './scenes.js';
 import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow,
   paintMountainRidge, paintReflectColumn, paintLanternGarland, paintSparkles, paintPainterlyFinish,
+  paintOrb, paintGift, paintLogPile, paintWreath,
 } from './paint-kit.js';
 
 function paintPine(ctx, x, y, s = 1) {
@@ -216,6 +217,23 @@ export function draw(ctx, w, h, side) {
     ctx.fillStyle = '#e26a3b'; ctx.beginPath(); ctx.arc(fx - 9, fy - 3, 6, 0, Math.PI * 2); ctx.fill();
     paintPoly(ctx, [[fx - 13, fy - 7], [fx - 11, fy - 14], [fx - 7, fy - 8]], '#e26a3b');
   }
+
+  // v3 density: gifts, lantern orbs, log piles, wreaths, mini pines.
+  paintGift(ctx, w * 0.08, h * 0.63, 1, '#b93b37', '#f2c65e');
+  paintGift(ctx, w * 0.34, h * 0.71, 0.9, '#2b6b8a', '#ffd166');
+  paintGift(ctx, w * 0.92, h * 0.60, 0.95, '#3d7a5a', '#f28bb4');
+  paintGift(ctx, w * 0.40, h * 0.93, 0.85, '#6b4a8a', '#7ee0d2');
+  paintOrb(ctx, w * 0.26, h * 0.56, 5, '#ffb44b');
+  paintOrb(ctx, w * 0.54, h * 0.65, 4.6, '#ffd166');
+  paintOrb(ctx, w * 0.80, h * 0.51, 4.6, '#ff8e6b');
+  paintOrb(ctx, w * 0.10, h * 0.30, 4.2, '#ffe8be');
+  paintLogPile(ctx, w * 0.14, h * 0.93);
+  paintLogPile(ctx, w * 0.84, h * 0.95);
+  paintWreath(ctx, w * 0.16, h * 0.36, 9);
+  paintWreath(ctx, w * 0.60, h * 0.38, 9);
+  paintPine(ctx, w * 0.44, h * 0.72, 0.55);
+  paintPine(ctx, w * 0.06, h * 0.85, 0.6);
+  paintPine(ctx, w * 0.97, h * 0.72, 0.55);
 
   paintPine(ctx, w * 0.03, h * 0.99, 1.05);
   paintPine(ctx, w * 0.98, h * 0.99, 0.98);

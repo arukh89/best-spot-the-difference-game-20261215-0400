@@ -516,11 +516,11 @@ function drawBottomBar(ctx, state, scene) {
     // Found-so-far story strip: each discovery told as a short phrase, so the
     // frame itself narrates progress (the #1 rival's winning device).
     const phrases = state.found.map((i) => scene.diffs[i].label.toLowerCase());
-    let strip = 'Found so far: ' + phrases.join(' \u00b7 ');
+    let strip = 'Found: ' + phrases.join(' \u00b7 ');
     ctx.font = '600 13px system-ui, sans-serif';
-    while (strip.length > 24 && ctx.measureText(strip).width > barW) {
+    while (phrases.length > 1 && ctx.measureText(strip).width > barW) {
       phrases.shift();
-      strip = 'Found so far: \u2026 ' + phrases.join(' \u00b7 ');
+      strip = 'Found: ' + phrases.join(' \u00b7 ');
     }
     ctx.fillStyle = '#cdb98a';
     ctx.fillText(strip, barX, 674);
