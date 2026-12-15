@@ -344,5 +344,20 @@ export function draw(ctx, w, h, side) {
   paintReedCluster(ctx, rng, w * 0.03, h * 0.86, 12, 34, '#102229');
   paintReedCluster(ctx, rng, w * 0.97, h * 0.74, 10, 32, '#102229');
 
+  // Water + pier clutter: small identical objects on both sides so the dark
+  // areas read as places differences could hide, not empty stage.
+  paintSparkles(ctx, rng, w * 0.04, h * 0.60, w * 0.52, h * 0.34, 70, ['#ffd98a', '#9fd8e8', '#f2a65a'], 0.8, 2.0, 0.5);
+  paintBrushField(ctx, rng, w * 0.03, h * 0.62, w * 0.54, h * 0.32, ['#2a4a6b', '#3d6a8a', '#7a5a7a'], 64, 12, 34, 2.2, 0.3, 0, 0.06);
+  for (const [fx, fy, fs] of [[0.10, 0.66, 1], [0.30, 0.72, 0.8], [0.44, 0.64, 0.9], [0.18, 0.88, 1.1], [0.40, 0.92, 0.85], [0.52, 0.80, 0.75]]) {
+    ctx.fillStyle = '#6b4632';
+    ctx.beginPath(); ctx.ellipse(w * fx, h * fy, 9 * fs, 5 * fs, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e8b34b';
+    ctx.fillRect(w * fx - 1.5, h * fy - 8 * fs, 3, 6 * fs);
+    softGlow(ctx, w * fx, h * fy - 8 * fs, 10 * fs, '#ffbe58', 0.35);
+  }
+  paintCrate(ctx, w * 0.68, h * 0.90, 26, 20);
+  paintCrate(ctx, w * 0.93, h * 0.92, 24, 18);
+  drawCoiledRope(ctx, w * 0.80, h * 0.95, 12, 6, '#a8b8c8');
+
   paintPainterlyFinish(ctx, rng, w, h);
 }

@@ -18,17 +18,17 @@ export function applyShotStaging(shot, state, loadScene) {
   if (shot === 'cover') {
     loadScene(0, false);
     state.mode = 'play';
-    state.found = [0, 1, 3, 5];
-    state.foundTimes = { 0: -5, 1: -4, 3: -3, 5: -2 };
+    state.found = [2, 3, 4, 6];
+    state.foundTimes = { 2: -5, 3: -4, 4: -3, 6: -2 };
     state.streak = 4;
     state.score = 1450;
-    state.timeLeft = 96;
+    state.timeLeft = 47;
     state.hintsLeft = 3;
     state.mistakes = 0;
     state.lensActive = false;
     state.hint = null;
     state.reticle.visible = false;
-    state.toast = null;
+    state.toast = { text: 'Found: Shifted deck lantern \u00b7 streak x4', age: 0.4 };
     return true;
   }
 

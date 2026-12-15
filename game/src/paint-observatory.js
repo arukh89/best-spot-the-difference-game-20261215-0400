@@ -261,5 +261,20 @@ export function draw(ctx, w, h, side) {
   }
 
   paintSparkles(ctx, rng, w * 0.05, h * 0.08, w * 0.9, h * 0.84, 34, ['#ffe39e', '#a8d4ff'], 0.8, 1.8, 0.38);
+
+  // Terrace clutter: crates, scroll tubes, lanterns, star charts on the
+  // flagstones (identical both sides) so the floor hides, not empties.
+  paintBrushField(ctx, rng, w * 0.04, h * 0.80, w * 0.92, h * 0.19, ['#2a3352', '#3d4a6e', '#5c4a5e'], 58, 12, 32, 2.4, 0.3, 0, 0.07);
+  paintCrate(ctx, w * 0.30, h * 0.90, 30, 24);
+  paintCrate(ctx, w * 0.84, h * 0.88, 28, 22);
+  paintCrate(ctx, w * 0.46, h * 0.94, 24, 18);
+  for (const [fx, fy] of [[0.24, 0.95], [0.56, 0.90], [0.76, 0.96]]) {
+    ctx.fillStyle = '#c8b088';
+    ctx.save(); ctx.translate(w * fx, h * fy); ctx.rotate(-0.5);
+    ctx.fillRect(-4, -18, 8, 36); ctx.restore();
+    ctx.fillStyle = '#8a6a4a';
+    ctx.beginPath(); ctx.arc(w * fx + 8, h * fy - 14, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+  paintSparkles(ctx, rng, w * 0.06, h * 0.82, w * 0.88, h * 0.16, 36, ['#ffe39e', '#a8d4ff'], 0.8, 1.8, 0.45);
   paintPainterlyFinish(ctx, rng, w, h);
 }
