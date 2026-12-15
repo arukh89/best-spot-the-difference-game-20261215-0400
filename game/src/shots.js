@@ -18,37 +18,17 @@ export function applyShotStaging(shot, state, loadScene) {
   if (shot === 'cover') {
     loadScene(0, false);
     state.mode = 'play';
-    // Mark the obvious finds (beacon, sail, window, deck lantern); the 3
-    // left are the fair-but-subtle ones (lantern count, gull, barrel).
-    state.found = [0, 1, 5, 6];
-    state.foundTimes = { 0: -5, 1: -4, 5: -3, 6: -2 };
+    state.found = [0, 1, 3, 5];
+    state.foundTimes = { 0: -5, 1: -4, 3: -3, 5: -2 };
     state.streak = 4;
     state.score = 1450;
-    state.timeLeft = 47;
+    state.timeLeft = 96;
     state.hintsLeft = 3;
     state.mistakes = 0;
     state.lensActive = false;
     state.hint = null;
     state.reticle.visible = false;
-    state.toast = { text: 'Found: Deck lantern shifted \u00b7 streak x4', age: 0.4 };
-    return true;
-  }
-
-  if (shot === 'market') {
-    // Dense-cover alternative: Night Market mid-play, obvious finds marked.
-    loadScene(3, false);
-    state.mode = 'play';
-    state.found = [0, 1, 5, 6, 8];
-    state.foundTimes = { 0: -5, 1: -4, 5: -3, 6: -2, 8: -1 };
-    state.streak = 4;
-    state.score = 1750;
-    state.timeLeft = 58;
-    state.hintsLeft = 3;
-    state.mistakes = 0;
-    state.lensActive = false;
-    state.hint = null;
-    state.reticle.visible = false;
-    state.toast = { text: 'Found: Spice mound pigment \u00b7 streak x4', age: 0.4 };
+    state.toast = null;
     return true;
   }
 
@@ -98,7 +78,7 @@ export function applyShotStaging(shot, state, loadScene) {
         observatory: 2,
         market: 2,
         reef: 1,
-        alpine: 2,
+        alpine: 0,
       },
       bestScore: {
         harbor: 2420,
@@ -106,7 +86,7 @@ export function applyShotStaging(shot, state, loadScene) {
         observatory: 2350,
         market: 2140,
         reef: 1890,
-        alpine: 1710,
+        alpine: 0,
       },
       bestFound: {
         harbor: SCENES[0].diffs.length,
@@ -114,7 +94,7 @@ export function applyShotStaging(shot, state, loadScene) {
         observatory: SCENES[2].diffs.length,
         market: SCENES[3].diffs.length,
         reef: SCENES[4].diffs.length,
-        alpine: SCENES[5].diffs.length,
+        alpine: 0,
       },
     };
     return true;

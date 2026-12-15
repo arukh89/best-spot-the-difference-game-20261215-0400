@@ -3,7 +3,6 @@ import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow, softCloudBand,
   paintWater, paintReflectColumn, paintFoliageCluster, paintPalmFrond, paintMonsteraLeaf,
   paintHangingLantern, paintLanternGarland, paintSparkles, paintPainterlyFinish,
-  paintJar, paintOrb, paintMiniPot, paintBookStack,
 } from './paint-kit.js';
 
 function drawOrchidBloom(ctx, x, y, petalColor, coreColor, s = 1) {
@@ -301,33 +300,6 @@ export function draw(ctx, w, h, side) {
   paintMonsteraLeaf(ctx, w * 0.95, h * 1.0, 56, -2.10, '#1d4b3b', '#367a5e');
   paintPalmFrond(ctx, -6, h * 0.04, 88, 0.45, 22, '#133329', 11);
   paintPalmFrond(ctx, w + 6, h * 0.04, 88, 2.68, -22, '#133329', 11);
-
-  // Floor clutter: fallen petals, small pots, tools, seed trays (identical
-  // both sides) so the flagstone floor is a hiding place, not a void.
-  paintBrushField(ctx, rng, w * 0.06, h * 0.78, w * 0.88, h * 0.20, ['#2c4a3e', '#3d5c4a', '#5c4a6b'], 54, 10, 28, 2.4, 0.28, 0, 0.08);
-  paintSparkles(ctx, rng, w * 0.08, h * 0.80, w * 0.84, h * 0.18, 42, ['#f2a8c8', '#ffe08f', '#a8e8c8'], 0.8, 1.9, 0.5);
-  for (const [fx, fy, fs, col] of [[0.22, 0.93, 1, '#b86a4a'], [0.58, 0.95, 0.85, '#8a6a9c'], [0.70, 0.90, 0.75, '#4a8a7a'], [0.38, 0.97, 0.7, '#c89a5a']]) {
-    ctx.fillStyle = col;
-    ctx.beginPath();
-    ctx.moveTo(w * fx - 10 * fs, h * fy - 12 * fs); ctx.lineTo(w * fx + 10 * fs, h * fy - 12 * fs);
-    ctx.lineTo(w * fx + 7 * fs, h * fy); ctx.lineTo(w * fx - 7 * fs, h * fy); ctx.closePath(); ctx.fill();
-    paintFoliageCluster(ctx, rng, w * fx, h * fy - 16 * fs, 12 * fs, 8 * fs, ['#2e7a5a', '#48a87a', '#e47eb8'], 10, 'leaf');
-  }
-
-  // v3 density: shelf pots, potion jars, firefly orbs, seed books.
-  paintMiniPot(ctx, w * 0.06, h * 0.36, 1, '#a8543c', '#f28bb4');
-  paintMiniPot(ctx, w * 0.94, h * 0.38, 1, '#3d697a', '#ffd166');
-  paintMiniPot(ctx, w * 0.64, h * 0.64, 0.9, '#6b4a8a', '#7ee0d2');
-  paintMiniPot(ctx, w * 0.36, h * 0.66, 0.85, '#b86a4a', '#ffae63');
-  paintJar(ctx, w * 0.58, h * 0.90, 1, '#4a8a7a', '#e8b34b');
-  paintJar(ctx, w * 0.905, h * 0.90, 0.9, '#8a5aa8', '#f2d492');
-  paintJar(ctx, w * 0.10, h * 0.58, 0.85, '#3d7a8a', '#ffd166');
-  paintOrb(ctx, w * 0.18, h * 0.20, 4.6, '#ffe08f');
-  paintOrb(ctx, w * 0.84, h * 0.15, 4.2, '#9fe8ff');
-  paintOrb(ctx, w * 0.44, h * 0.33, 4, '#f2a8c8');
-  paintOrb(ctx, w * 0.70, h * 0.48, 4, '#d5ff9e');
-  paintBookStack(ctx, w * 0.08, h * 0.92, ['#3d697a', '#a8543c', '#4a8a5a']);
-  paintBookStack(ctx, w * 0.68, h * 0.97, ['#6b4a8a', '#c89a5a']);
 
   paintPainterlyFinish(ctx, rng, w, h);
 }

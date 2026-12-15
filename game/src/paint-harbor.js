@@ -3,7 +3,7 @@ import {
   makeRng, paintNebulaSky, paintBrushField, paintPoly, softGlow, softCloudBand,
   paintMountainRidge, paintWater, paintReflectColumn, paintFoliageCluster, paintStoneBlocks,
   paintCrate, paintHangingLantern, paintLanternGarland, paintLitWindows, paintReedCluster,
-  paintSparkles, paintPainterlyFinish, paintJar, paintOrb, paintMiniPot,
+  paintSparkles, paintPainterlyFinish,
 } from './paint-kit.js';
 
 function drawSailboat(ctx, x, y, scale, sailCol, trimCol, isHero = false) {
@@ -343,37 +343,6 @@ export function draw(ctx, w, h, side) {
   paintFoliageCluster(ctx, rng, w * 0.02, h * 0.84, 18, 12, ['#1e2433', '#2d3345'], 10, 'oval');
   paintReedCluster(ctx, rng, w * 0.03, h * 0.86, 12, 34, '#102229');
   paintReedCluster(ctx, rng, w * 0.97, h * 0.74, 10, 32, '#102229');
-
-  // Water + pier clutter: small identical objects on both sides so the dark
-  // areas read as places differences could hide, not empty stage.
-  paintSparkles(ctx, rng, w * 0.04, h * 0.60, w * 0.52, h * 0.34, 70, ['#ffd98a', '#9fd8e8', '#f2a65a'], 0.8, 2.0, 0.5);
-  paintBrushField(ctx, rng, w * 0.03, h * 0.62, w * 0.54, h * 0.32, ['#2a4a6b', '#3d6a8a', '#7a5a7a'], 64, 12, 34, 2.2, 0.3, 0, 0.06);
-  for (const [fx, fy, fs] of [[0.10, 0.66, 1], [0.30, 0.72, 0.8], [0.44, 0.64, 0.9], [0.18, 0.88, 1.1], [0.40, 0.92, 0.85], [0.52, 0.80, 0.75]]) {
-    ctx.fillStyle = '#6b4632';
-    ctx.beginPath(); ctx.ellipse(w * fx, h * fy, 9 * fs, 5 * fs, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#e8b34b';
-    ctx.fillRect(w * fx - 1.5, h * fy - 8 * fs, 3, 6 * fs);
-    softGlow(ctx, w * fx, h * fy - 8 * fs, 10 * fs, '#ffbe58', 0.35);
-  }
-  paintCrate(ctx, w * 0.68, h * 0.90, 26, 20);
-  paintCrate(ctx, w * 0.93, h * 0.92, 24, 18);
-  drawCoiledRope(ctx, w * 0.80, h * 0.95, 12, 6, '#a8b8c8');
-
-  // v3 density: gulls, quay flower boxes, dock jars, extra buoys (identical
-  // both panels, clear of every diff centre).
-  drawGull(ctx, w * 0.26, h * 0.14, 1); drawGull(ctx, w * 0.88, h * 0.12, 0.85);
-  drawGull(ctx, w * 0.48, h * 0.09, 0.7);
-  paintMiniPot(ctx, w * 0.72, h * 0.57, 0.95, '#a8543c', '#f28bb4');
-  paintMiniPot(ctx, w * 0.95, h * 0.55, 0.85, '#3d697a', '#ffd166');
-  paintMiniPot(ctx, w * 0.46, h * 0.59, 0.8, '#6b4a8a', '#f2a65a');
-  paintJar(ctx, w * 0.58, h * 0.90, 1, '#3d7a8a', '#e8b34b');
-  paintJar(ctx, w * 0.635, h * 0.93, 0.8, '#b8543c', '#f2d492');
-  paintJar(ctx, w * 0.15, h * 0.95, 0.9, '#4a6b9c', '#e8b34b');
-  paintOrb(ctx, w * 0.08, h * 0.60, 5.5, '#ffb44b');
-  paintOrb(ctx, w * 0.62, h * 0.64, 5, '#7ee0d2');
-  paintOrb(ctx, w * 0.36, h * 0.82, 4.6, '#ff8e6b');
-  paintOrb(ctx, w * 0.30, h * 0.55, 4.2, '#ffd166');
-  paintOrb(ctx, w * 0.68, h * 0.59, 4.2, '#f28bb4');
 
   paintPainterlyFinish(ctx, rng, w, h);
 }
