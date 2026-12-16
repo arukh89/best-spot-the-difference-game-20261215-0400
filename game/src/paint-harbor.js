@@ -344,5 +344,19 @@ export function draw(ctx, w, h, side) {
   paintReedCluster(ctx, rng, w * 0.03, h * 0.86, 12, 34, '#102229');
   paintReedCluster(ctx, rng, w * 0.97, h * 0.74, 10, 32, '#102229');
 
+  // Cinematic warm key light: a soft amber bloom over the hero boat and
+  // village, moon glitter on the water, and out-of-focus foreground
+  // lantern bokeh. Identical on both sides; no UI text is added.
+  softGlow(ctx, w * 0.52, h * 0.42, w * 0.46, '#ff9a4c', 0.20);
+  softGlow(ctx, w * 0.30, h * 0.24, w * 0.30, '#ffd98a', 0.14);
+  paintReflectColumn(ctx, makeRng(777), w * 0.40, h * 0.60, h * 0.97, 16, '#ffe9b0', 0.30);
+  paintSparkles(ctx, makeRng(4242), w * 0.06, h * 0.58, w * 0.88, h * 0.38, 90, ['#ffd98a', '#fff3c8', '#9fd8e8'], 0.8, 2.2, 0.55);
+  for (const [fx, fy, fr, fa] of [[0.06, 0.94, 26, 0.16], [0.16, 0.98, 18, 0.13], [0.92, 0.95, 24, 0.15], [0.84, 0.99, 15, 0.12], [0.50, 0.99, 13, 0.10]]) {
+    softGlow(ctx, w * fx, h * fy, fr, '#ffb44b', fa);
+    ctx.strokeStyle = 'rgba(255, 200, 120, 0.35)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(w * fx, h * fy, fr * 0.55, 0, Math.PI * 2); ctx.stroke();
+  }
+
   paintPainterlyFinish(ctx, rng, w, h);
 }

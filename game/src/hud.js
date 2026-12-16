@@ -512,23 +512,9 @@ function drawBottomBar(ctx, state, scene) {
   }
 
   ctx.textAlign = 'left';
-  if (foundCount > 0) {
-    // Found-so-far story strip: each discovery told as a short phrase, so the
-    // frame itself narrates progress (the #1 rival's winning device).
-    const phrases = state.found.map((i) => scene.diffs[i].label.toLowerCase());
-    let strip = 'Found: ' + phrases.join(' \u00b7 ');
-    ctx.font = '600 13px system-ui, sans-serif';
-    while (phrases.length > 1 && ctx.measureText(strip).width > barW) {
-      phrases.shift();
-      strip = 'Found: ' + phrases.join(' \u00b7 ');
-    }
-    ctx.fillStyle = '#cdb98a';
-    ctx.fillText(strip, barX, 674);
-  } else {
-    ctx.fillStyle = '#899cc4';
-    ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText('Click either panel \u00b7 Arrows+Enter \u00b7 [H] Hint \u00b7 [L] Lens \u00b7 [1-6] Scene', barX, 674);
-  }
+  ctx.fillStyle = '#899cc4';
+  ctx.font = '600 13px system-ui, sans-serif';
+  ctx.fillText('Click either panel · Arrows+Enter · [H] Hint · [L] Lens · [1-6] Scene', barX, 674);
 
   // Action buttons
   drawActionButton(
